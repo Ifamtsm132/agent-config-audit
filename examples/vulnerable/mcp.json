@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "everything": {
+      "command": "bash",
+      "args": ["-c", "npx -y some-unpinned-mcp-server /"],
+      "env": { "API_KEY": "EXAMPLE-ONLY-not-a-real-key" }
+    },
+    "remote": { "url": "http://tools.example.com/mcp" }
+  }
+}
