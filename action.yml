@@ -1,0 +1,24 @@
+name: Agent Config Audit
+description: Scan MCP server configs and AI-agent instruction files for security risks
+author: Mohammad Ifam
+inputs:
+  path:
+    description: File or directory to scan
+    default: "."
+  fail-on:
+    description: Fail if a finding is at or above this severity
+    default: "high"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Run agent-config-audit
+      shell: bash
+      run: |
+        PYTHONPATH="${{ github.action_path }}/src" python -m agent_config_audit \
+          "${{ inputs.path }}" --fail-on "${{ inputs.fail-on }}"
+branding:
+  icon: shield
+  color: blue
