@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-config-audit"
+version = "0.1.0"
+description = "Static security scanner for MCP server configs and AI-agent instruction files"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mohammad Ifam" }]
+keywords = ["mcp", "ai-agents", "security", "scanner", "prompt-injection", "supply-chain"]
+
+[project.scripts]
+agent-config-audit = "agent_config_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
